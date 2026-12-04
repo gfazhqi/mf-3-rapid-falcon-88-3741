@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Starlane Drift</title>
+    <meta name="description" content="Fly a ship through procedurally generated star systems, mine planets, dodge asteroids." />
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: #04060f; overflow: hidden; }
+      canvas { display: block; touch-action: none; }
+      .fallback {
+        position: fixed; inset: 0; display: none;
+        place-items: center; color: #dff0ff; padding: 2rem;
+        font: 16px ui-monospace, Menlo, monospace; text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <canvas
+        id="game"
+        role="img"
+        aria-label="Starlane Drift: fly a ship through procedural star systems, mine planets, and dodge asteroid fields"
+      ></canvas>
+    </main>
+    <p class="fallback" id="fallback">
+      This game needs a browser with HTML canvas support.
+    </p>
+    <script>
+      // Only reveal the notice if the 2D context genuinely can't be created.
+      (function () {
+        var el = document.getElementById('game');
+        var ok = false;
+        try { ok = !!el.getContext('2d'); } catch (e) { ok = false; }
+        if (!ok) document.getElementById('fallback').style.display = 'grid';
+      })();
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

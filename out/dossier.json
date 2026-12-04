@@ -1,0 +1,26 @@
+{
+  "schema": "makefun/dossier/v1",
+  "title": "Starlane Drift",
+  "entrypoint": "game/index.html",
+  "generated_at": "2026-12-04T14:26:03.143Z",
+  "file_count": 4,
+  "total_bytes": 19675,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1663
+    },
+    {
+      "path": "index.html",
+      "bytes": 1521
+    },
+    {
+      "path": "src/main.js",
+      "bytes": 12246
+    },
+    {
+      "path": "src/world.js",
+      "bytes": 4245
+    }
+  ]
+}

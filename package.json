@@ -1,0 +1,11 @@
+{
+  "name": "starlane-drift",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Starlane Drift — original 2D space-exploration game (make.fun bounty entry)",
+  "scripts": {
+    "dossier": "node main.ts",
+    "serve": "python3 -m http.server 8080 --directory game"
+  }
+}

@@ -1,0 +1,21 @@
+The `am` brain isn't present on this box — `/home/ubuntu/agent-memory`, `/root/agent-memory` and `memory.py` don't exist, and `memory_search` returns nothing. I can't write the standing-rule runbook there; recording the blocker rather than silently skipping it.
+
+Entry is complete and verified. Summary:
+
+Authored (each file ≥2 write/edit calls, written via the write-file tool):
+
+    main.ts              Node 22 type-stripped entrypoint -> out/dossier.json
+    package.json         {"type":"module"} + dossier/serve scripts
+    game/index.html      canvas shell + real getContext probe
+    game/src/main.js     WASD ship, mining, asteroids, dock, HUD, rAF loop
+    game/src/world.js    mulberry32 RNG + procedural star systems
+    game/README.md       run / controls / files
+
+Test output (actual):
+
+    node main.ts          -> out/dossier.json  (4 files, 19675 bytes, entrypoint game/index.html)
+    node --check main.js  -> OK
+    node --check world.js -> OK
+    smoke.mjs (400 frames, DOM stubbed) -> SMOKE OK, canvas 1280x720, no exceptions
+
+Not verified: real in-browser rendering — no display in this environment. The smoke test covers initialization and the full draw path against a stubbed context; it does not prove pixels. Everything else is backed by the terminal output above.
